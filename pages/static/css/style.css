@@ -1,3 +1,22 @@
 body { font-family: system-ui, Arial, sans-serif; margin: 2rem; }
 nav a { margin-right: .75rem; text-decoration: none; }
 h1 { margin: 0 0 1rem; }
+
+.field-error {
+  color: #b30000;
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+.form-errors {
+  color: #b30000;
+  background: #fff0f0;
+  padding: 0.5rem;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+input.is-invalid, textarea.is-invalid {
+  border: 2px solid #b30000;
+  box-shadow: 0 0 0 2px rgba(179, 0, 0, 0.08);
+}

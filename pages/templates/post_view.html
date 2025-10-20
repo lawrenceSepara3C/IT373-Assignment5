@@ -10,13 +10,51 @@
  
  <p>{{ post.body }}</p>
  
-   <h4>Comments ({{ post.comments.count }})</h4>
-   <ul>
-      {% for comment in post.comments.all %}
-         <li><strong>{{ comment.author }}:</strong> {{ comment.text }} | {{ comment.created_at|timesince}} ago.</li>
-      {% empty %}
-         <li>No comment yet.</li>
-      {% endfor %}
-   </ul>  
- 
+ <h4>Comments ({{ post.comments.count }})</h4>
+ <ul>
+    {% for comment in post.comments.all %}
+       <li><strong>{{ comment.author }}:</strong> {{ comment.text }} | {{ comment.created_at|timesince}} ago.</li>
+    {% empty %}
+       <li>No comment yet.</li>
+    {% endfor %}
+ </ul>  
+
+ <hr>
+
+ <h4>Add a comment</h4>
+
+ {% if form.non_field_errors %}
+   <div class="form-errors">
+     {{ form.non_field_errors }}
+   </div>
+ {% endif %}
+
+ <form method="post" action="{% url 'post_view' post.pk %}">
+   {% csrf_token %}
+
+   <div class="form-row">
+     <label for="{{ form.author.id_for_label }}">Name</label><br>
+     {{ form.author }}
+     {% if form.author.errors %}
+       <div class="field-error">
+         {{ form.author.errors|striptags }}
+       </div>
+     {% endif %}
+   </div>
+
+   <div class="form-row">
+     <label for="{{ form.text.id_for_label }}">Comment</label><br>
+     {{ form.text }}
+     {% if form.text.errors %}
+       <div class="field-error">
+         {{ form.text.errors|striptags }}
+       </div>
+     {% endif %}
+   </div>
+
+   <div style="margin-top:0.5rem;">
+     <button type="submit">Post comment</button>
+   </div>
+ </form>
+
 {% endblock %}
